@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grafo — Artiste Musicien</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --purple: #A855F7;
+      --pink: #EC4899;
+      --coral: #FF6B6B;
+      --teal: #4ECDC4;
+      --yellow: #FFE66D;
+      --orange: #F97316;
+      --dark: #0a0a0f;
+      --dark2: #13131a;
+      --dark3: #1e1e2e;
+      --text: #f0eefc;
+      --text2: #9490b0;
+      --border: rgba(255,255,255,0.07);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--dark); color: var(--text); font-family: 'DM Sans', sans-serif; }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 6rem 4rem;
+      gap: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    @media(max-width:768px){ .hero { grid-template-columns:1fr; padding: 6rem 1.5rem 3rem; text-align:center; } }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 50% at 10% 20%, rgba(168,85,247,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 45% 55% at 90% 80%, rgba(249,115,22,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 40% at 50% 50%, rgba(236,72,153,0.08) 0%, transparent 70%);
+    }
+    .hero-left { position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--orange); border: 1px solid rgba(249,115,22,0.3);
+      padding: 0.3rem 1rem; border-radius: 999px; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 9vw, 7rem);
+      font-weight: 700; line-height: 0.95; margin-bottom: 1.5rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--yellow), var(--orange), var(--coral));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-desc { font-size: 1rem; line-height: 1.8; color: var(--text2); max-width: 420px; margin-bottom: 2.5rem; }
+    @media(max-width:768px){ .hero-desc { margin: 0 auto 2rem; } }
+
+    .social-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    @media(max-width:768px){ .social-links { justify-content: center; } }
+    .social-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.6rem 1.4rem; border-radius: 999px;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      text-decoration: none; transition: all 0.2s; border: 1px solid var(--border);
+    }
+    .social-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .btn-spotify  { background: #1DB954; color: #000; border-color: #1DB954; }
+    .btn-instagram{ background: linear-gradient(135deg,#833AB4,#FD1D1D,#F77737); color: #fff; border-color: transparent; }
+    .btn-youtube  { background: #FF0000; color: #fff; border-color: #FF0000; }
+    .btn-tiktok   { background: #010101; color: #fff; border: 1px solid #333; }
+    .social-btn:hover { transform: translateY(-2px) scale(1.04); opacity: 0.9; }
+
+    .hero-right { position: relative; z-index: 2; display: flex; justify-content: center; }
+    .cover-frame { position: relative; width: 100%; max-width: 420px; }
+    .cover-frame img { width: 100%; border-radius: 16px; border: 1px solid var(--border); display: block; }
+    .cover-badge {
+      position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--dark3); border: 1px solid var(--border);
+      border-radius: 999px; padding: 0.4rem 1.2rem;
+      font-size: 0.75rem; letter-spacing: 0.1em; color: var(--text2); white-space: nowrap;
+    }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.88); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.3rem;
+      background: linear-gradient(135deg, var(--yellow), var(--orange));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 0.5rem; }
+    .nav-btn {
+      padding: 0.3rem 0.9rem; border-radius: 999px; border: 1px solid var(--border);
+      background: transparent; color: var(--text2); font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; cursor: pointer; transition: all 0.2s; text-decoration: none;
+    }
+    .nav-btn:hover { background: var(--dark3); color: var(--text); }
+
+    .section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.6rem; }
+    .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; line-height: 1.1; margin-bottom: 3rem; }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+    .art-card {
+      border-radius: 14px; overflow: hidden; background: var(--dark3);
+      border: 1px solid var(--border); cursor: pointer; transition: transform 0.25s, border-color 0.25s;
+    }
+    .art-card:hover { transform: translateY(-6px); border-color: rgba(249,115,22,0.5); }
+    .art-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform 0.4s; }
+    .art-card:hover img { transform: scale(1.04); }
+    .art-info { padding: 0.8rem 1rem; }
+    .art-title { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+    .art-year  { font-size: 0.75rem; color: var(--text2); margin-top: 2px; }
+
+    .connect-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .connect-card {
+      border-radius: 14px; padding: 1.8rem 1.4rem; text-align: center; text-decoration: none;
+      border: 1px solid var(--border); transition: transform 0.2s, border-color 0.2s;
+      display: flex; flex-direction: column; align-items: center; gap: 0.8rem; background: var(--dark3);
+    }
+    .connect-card:hover { transform: translateY(-5px); }
+    .connect-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    .connect-icon svg { width: 28px; height: 28px; }
+    .connect-name { font-size: 1rem; font-weight: 500; color: var(--text); }
+    .connect-handle { font-size: 0.82rem; color: var(--text2); }
+    .cc-spotify:hover  { border-color: #1DB954; }
+    .cc-spotify .connect-icon  { background: rgba(29,185,84,0.15); }
+    .cc-instagram:hover{ border-color: #FD1D1D; }
+    .cc-instagram .connect-icon{ background: rgba(253,29,29,0.12); }
+    .cc-youtube:hover  { border-color: #FF0000; }
+    .cc-youtube .connect-icon  { background: rgba(255,0,0,0.12); }
+    .cc-tiktok:hover   { border-color: #69C9D0; }
+    .cc-tiktok .connect-icon   { background: rgba(105,201,208,0.12); }
+
+    footer { text-align: center; padding: 2.5rem 1rem; border-top: 1px solid var(--border); color: var(--text2); font-size: 0.82rem; }
+    footer span { color: var(--orange); }
+
+    .lightbox { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(5,5,10,0.95); align-items: center; justify-content: center; backdrop-filter: blur(16px); }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { position: relative; max-width: 700px; width: 92%; }
+    .lightbox-inner img { width: 100%; border-radius: 14px; display: block; border: 1px solid var(--border); }
+    .lightbox-close { position: absolute; top: -40px; right: 0; background: none; border: none; color: var(--text2); font-size: 1.8rem; cursor: pointer; }
+    .lightbox-close:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="hero-tag">🎵 Artiste Musicien · Maroc</div>
+    <h1>Gra<span>fo</span></h1>
+    <p class="hero-desc">Grafo est un artiste originaire de Marrakech, passionné par la musique et la création artistique. Il s’est fait connaître grâce à sa participation au programme Orange Music Talents, où il a réalisé plusieurs concerts dans différentes villes du Maroc ainsi qu’à Chypre.
+
+Il a également participé à un projet diffusé sur MBC5, présentant le processus de création de la chanson “Minimum”, composée par Bilal Africano et encadrée par Small X.
+
+Au cours de son parcours, Grafo a collaboré avec plusieurs compositeurs et ingénieurs du son, notamment Yo STH, West et Jonah. Il a réalisé plus de 10 titres dans les styles rap et R&B, et a également été invité sur Hit Radio avec MOMO.</p>
+    <div class="social-links">
+      <a href="https://open.spotify.com/artist/1vOCy9vfFL2EXaIVp0L0xR" target="_blank" class="social-btn btn-spotify">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        Spotify
+      </a>
+      <a href="https://www.instagram.com/grafo_lil/" target="_blank" class="social-btn btn-instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <a href="https://www.youtube.com/@Grafo-lil" target="_blank" class="social-btn btn-youtube">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        YouTube
+      </a>
+      <a href="https://www.tiktok.com/@grafoolil" target="_blank" class="social-btn btn-tiktok">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="cover-frame">
+      <img src="Cover_Grafo.jpg" alt="Grafo — Minimum"/>
+      <div class="cover-badge">🎵 Single — Minimum</div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <div class="nav-logo">Grafo</div>
+  <div class="nav-links">
+    <a href="#artworks" class="nav-btn">Artworks</a>
+    <a href="#connect" class="nav-btn">Réseaux</a>
+  </div>
+</nav>
+
+<section class="section" id="artworks">
+  <p class="section-label">Portfolio visuel</p>
+  <h2 class="section-title">Mes Artworks</h2>
+  <div class="gallery-grid">
+    <div class="art-card" onclick="openLightbox('art2.jpg')">
+      <img src="art1.jpg" alt="Titre : Vision Inversée " loading="lazy"/>
+      <div class="art-info"><div class="art-title">Vision Inversée </div><div class="art-year">2025 · Acrylique</div></div>
+    </div>
+    <div class="art-card" onclick="openLightbox('art7.jpg')">
+      <img src="art7.jpg" alt="Between Chains and Freedom" loading="lazy"/>
+      <div class="art-info"><div class="art-title">Between Chains and Freedom</div><div class="art-year">2025 · Acrylique</div></div>
+    </div>
+    <div class="art-card" onclick="openLightbox('art4.jpg')">
+      <img src="art4.jpg" alt="Multivers" loading="lazy"/>
+      <div class="art-info"><div class="art-title">Multivers</div><div class="art-year">2024 · Acrylique</div></div>
+    </div>
+    <div class="art-card" onclick="openLightbox('art3.jpg')">
+      <img src="art3.jpg" alt="Mind in Colors" loading="lazy"/>
+      <div class="art-info"><div class="art-title">Mind in Colors</div><div class="art-year">2024 · Acrylique</div></div>
+    </div>
+    <div class="art-card" onclick="openLightbox('art2.jpg')">
+      <img src="art2.jpg" alt="Deux regards" loading="lazy"/>
+      <div class="art-info"><div class="art-title">Deux regards</div><div class="art-year">2024 · Acrylique</div></div>
+    </div>
+    <div class="art-card" onclick="openLightbox('art5.jpg')">
+      <img src="art5.jpg" alt="Fragments urbains" loading="lazy"/>
+      <div class="art-info"><div class="art-title">Fragments urbains</div><div class="art-year">2023 · Acrylique</div></div>
+    </div>
+    <div class="art-card" onclick="openLightbox('art6.jpg')">
+      <img src="art6.jpg" alt="kraken side" loading="lazy"/>
+      <div class="art-info"><div class="art-title">kraken side</div><div class="art-year">2023 · Huile</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="connect">
+  <p class="section-label">Me suivre</p>
+  <h2 class="section-title">Mes Réseaux</h2>
+  <div class="connect-grid">
+    <a href="https://open.spotify.com/artist/1vOCy9vfFL2EXaIVp0L0xR" target="_blank" class="connect-card cc-spotify">
+      <div class="connect-icon"><svg viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></div>
+      <div class="connect-name">Spotify</div>
+      <div class="connect-handle">Grafo</div>
+    </a>
+    <a href="https://www.instagram.com/grafo_lil/" target="_blank" class="connect-card cc-instagram">
+      <div class="connect-icon"><svg viewBox="0 0 24 24" fill="#FD1D1D"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></div>
+      <div class="connect-name">Instagram</div>
+      <div class="connect-handle">@grafo_lil</div>
+    </a>
+    <a href="https://www.youtube.com/@Grafo-lil" target="_blank" class="connect-card cc-youtube">
+      <div class="connect-icon"><svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg></div>
+      <div class="connect-name">YouTube</div>
+      <div class="connect-handle">@Grafo-lil</div>
+    </a>
+    <a href="https://www.tiktok.com/@grafoolil" target="_blank" class="connect-card cc-tiktok">
+      <div class="connect-icon"><svg viewBox="0 0 24 24" fill="#69C9D0"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg></div>
+      <div class="connect-name">TikTok</div>
+      <div class="connect-handle">@grafoolil</div>
+    </a>
+  </div>
+</section>
+
+<footer>&copy; 2026 <span>Grafo</span> · Artiste Musicien · Hébergé sur GitHub Pages</footer>
+
+<div class="lightbox" id="lightbox" onclick="closeLB(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+    <img id="lb-img" src="" alt=""/>
+  </div>
+</div>
+
+<script>
+function openLightbox(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLB(e) {
+  if (e.target.id === 'lightbox') document.getElementById('lightbox').classList.remove('open');
+}
+</script>
+</body>
+</html>
